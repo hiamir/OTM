@@ -1,0 +1,41 @@
+/* Filament Admin Theme (Tailwind v3 compatible) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Filament's base theme (uncommented and placed immediately after directives for order compliance) */
+/*@import '../../../../vendor/filament/filament/resources/css/theme.css';*/
+
+/* Flowbite: Handled via tailwind.config.js plugin—no @import/@source/@plugin needed in v3 */
+
+/* All custom styles after @import (no rules before @import) */
+.fi-topbar {
+    position: relative;
+}
+
+.fi-modal-footer-actions {
+    @apply !justify-center;
+}
+
+.fi-sidebar-nav-groups {
+    @apply gap-y-4;
+}
+
+.fi-sidebar-group-items {
+    @apply gap-y-1;
+}
+
+.fi-sidebar-item-label {
+    @apply font-normal;
+}
+
+.fi-ta-actions {
+    @apply justify-center;
+}
+
+/* Uncomment if needed */
+/*
+.fi-sidebar-group-label {
+    @apply font-bold;
+}
+*/

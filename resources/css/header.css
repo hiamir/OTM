@@ -1,0 +1,10 @@
+header nav ul li.active > a,
+header nav ul li.active > button {
+    @apply text-yellow-300;
+}
+
+/*header nav ul li.active > a::after,*/
+/*header nav ul li.active > button::after {*/
+/*    content: '';*/
+/*    @apply absolute left-0 right-0 bottom-[-12px] h-1 bg-yellow-300;*/
+/*}*/

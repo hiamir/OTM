@@ -1,0 +1,123 @@
+/* Filament Admin Theme (Tailwind v3 compatible) */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Filament's base theme (uncomment and adjust path if needed) */
+/*@import '../../../../vendor/filament/filament/resources/css/theme.css';*/
+
+/* Flowbite: Handled via tailwind.config.js plugin—no @import/@source/@plugin needed in v3 */
+
+/* -------------------------
+   Layout tweaks
+-------------------------- */
+.fi-topbar {
+    position: relative;
+}
+
+.fi-simple-main {
+    @apply !min-w-80;
+}
+
+.fi-modal-footer-actions {
+    @apply !justify-center;
+}
+
+/* -------------------------
+   Sidebar
+-------------------------- */
+.fi-sidebar-nav-groups {
+    @apply gap-y-4;
+}
+
+.fi-sidebar-group-items {
+    @apply gap-y-1;
+}
+
+.fi-sidebar-item-label {
+    @apply font-normal;
+}
+
+/* -------------------------
+   Choices.js fixes
+-------------------------- */
+.choices__list--dropdown .select_group_item {
+    @apply block !ml-4;
+}
+
+.choices__list--single .select_group_item {
+    @apply block !ml-0;
+}
+
+/* -------------------------
+   Tables
+-------------------------- */
+.fi-ta-actions {
+    @apply justify-end;
+}
+
+.fi-ta-header {
+    @apply bg-gray-100 dark:bg-gray-950/[0.2];
+}
+
+.fi-ta-ctn:nth-of-type(2) {
+    @apply rounded-none;
+}
+
+/* -------------------------
+   Panels
+-------------------------- */
+.custom-parent-panel {
+    @apply flex flex-col space-y-4;
+}
+
+.custom-panel {
+    @apply ring-0 !bg-transparent p-0;
+}
+
+.custom-panel-heading {
+    @apply font-bold;
+}
+
+/* -------------------------
+   Session content typography
+-------------------------- */
+.session_content {
+    @apply flex flex-col;
+}
+
+.session_content h2 {
+    @apply font-bold uppercase mt-6 first:mt-0 mb-1;
+}
+
+.session_content h3 {
+    @apply font-semibold italic mb-1;
+}
+
+.session_content p {
+    @apply mb-4;
+}
+
+.session_content a {
+    @apply underline text-blue-600;
+}
+
+.session_content ol {
+    list-style-type: decimal;
+    @apply list-outside ms-4;
+}
+
+.session_content ol li {
+    @apply my-2 last:mb-4;
+}
+
+/* Uncomment if needed */
+/*
+.choices__placeholder {
+    @apply ml-0 !important;
+}
+
+.fi-sidebar-group-label {
+    @apply font-bold;
+}
+*/

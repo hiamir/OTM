@@ -1,0 +1,361 @@
+/* =====================================================
+   BASE RESET / HELPERS
+===================================================== */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+}
+
+/* =====================================================
+   SIDEBAR WRAPPER
+===================================================== */
+#asideLeft {
+    background: transparent;
+    will-change: width, transform;
+    transition: width 450ms cubic-bezier(0.34,1.56,0.64,1), transform 300ms ease-in-out;
+}
+
+#asideLeft > aside {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+}
+
+#asideLeft ul li::before {
+    content: none !important;
+    display: none !important;
+}
+
+/* Elastic animation during toggle */
+#asideLeft.animating {
+    transition: width 450ms cubic-bezier(0.34,1.56,0.64,1), transform 300ms ease-in-out;
+}
+
+/* =====================================================
+   CONTENT
+===================================================== */
+#content {
+    min-width: 0;
+}
+
+#content.animating {
+    transition: margin-left 450ms cubic-bezier(0.34,1.56,0.64,1);
+}
+
+#content-wrapper {
+    display: flex;
+    position: relative;
+}
+
+/* =====================================================
+   DESKTOP STATES (>1024px)
+===================================================== */
+@media (min-width: 1025px) {
+
+    #asideLeft.expanded {
+        width: 250px;
+    }
+
+    #asideLeft.collapsed {
+        width: 80px;
+    }
+
+    #asideLeft.fixed {
+        position: fixed;
+        top: 0;
+        background: white !important;
+        /*box-shadow: 2px 0 15px rgba(0,0,0,0.1);*/
+        transition: top 0.2s ease-out;
+        z-index: 40;
+    }
+
+    #asideLeft.stickyBottom {
+        transition: top 0.2s ease-out;
+    }
+
+    #mobileOverlay {
+        display: none !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+
+    #desktopSidebarButton {
+        display: flex;
+    }
+
+    #mobileSidebarButton {
+        display: none;
+    }
+}
+
+/* =====================================================
+   TOC TITLE
+===================================================== */
+#tocTitle {
+    transition: opacity 200ms ease-in-out;
+    opacity: 1;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+    padding: 0 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+#tocTitle.fading {
+    opacity: 0;
+}
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+.navigation {
+    padding: 1rem 0;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Smooth active indicator (JS-controlled) */
+.navigation ul {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    position: relative;
+}
+
+.navigation .active-indicator {
+    position: absolute;
+    left: 0;
+    width: 4px;
+    background: #b91c1c;
+    border-radius: 2px;
+    transition: top 0.25s cubic-bezier(0.4, 0, 0.2, 1), height 0.25s ease;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0;
+}
+
+.navigation ul li a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border-left: 4px solid transparent;
+    color: #334155;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 200ms ease, background-color 200ms ease;
+}
+
+.navigation ul li a:hover {
+    border-left-color: #64748b;
+    color: #0f172a;
+    background-color: #f1f5f9;
+}
+
+.navigation ul li a.active_border {
+    color: #b91c1c;
+}
+
+/* =====================================================
+   MENU TEXT / INITIALS
+===================================================== */
+.menu-hidden {
+    display: none !important;
+}
+
+.side_menu_title {
+    font-size: 0.875rem;
+    white-space: pre-wrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.initials_wrapper {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #475569;
+    background-color: #bdbdbd;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 300ms ease;
+}
+
+/* =====================================================
+   ACTIVE / INACTIVE STATES
+===================================================== */
+.active_title {
+    color: #b91c1c;
+}
+
+.inactive_title {
+    color: #cbd5e1;
+}
+
+.active_img {
+    width: 36px !important;
+    height: 36px !important;
+    background: #b91c1c !important;
+    border-color: #b91c1c !important;
+    box-shadow: 0 4px 12px rgba(185,28,28,0.3);
+}
+
+.inactive_initial_border {
+    background: #bdbdbd;
+    border-color: #e5e7eb;
+}
+
+.inactive_initial {
+    color: #999 !important;
+}
+
+/* =====================================================
+   TOGGLE BUTTONS
+===================================================== */
+#sidebarButton,
+#desktopSidebarButton,
+#mobileSidebarButton {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 0.25rem;
+}
+
+#sidebarToggleIcon {
+    transition: transform 300ms ease;
+}
+
+/* =====================================================
+   MOBILE / TABLET (<=1024px)
+===================================================== */
+@media (max-width: 1024px) {
+
+    #asideLeft {
+        position: fixed !important;
+        top: 0;
+        left: 0;
+        width: 280px !important;
+        max-width: 85vw !important;
+        height: 100vh;
+        background: #fff;
+        z-index: 60 !important;
+        transform: translateX(-100%);
+        transition: transform 300ms ease;
+    }
+
+    #mobileSidebarButton {
+        position: fixed;
+        top: 1.5rem;
+        right: 1rem;
+        z-index: 70;
+        display: flex;
+        background: #fff;
+        padding: 0.5rem;
+        border-radius: 0.5rem;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    #asideLeft.mobile-expanded {
+        transform: translateX(0%);
+    }
+
+    #asideLeft.fixed,
+    #asideLeft.stickyBottom {
+        position: fixed !important;
+        top: 0 !important;
+        left: auto !important;
+    }
+
+    #asideLeft > aside {
+        height: 100%;
+        overflow-y: auto;
+    }
+
+    #mobileOverlay {
+        position: fixed;
+        inset: 0;
+        z-index: 50 !important;
+        background: rgba(0,0,0,0.5);
+        display: none;
+        transition: opacity 300ms ease;
+    }
+
+    #mobileOverlay.active {
+        display: block;
+    }
+
+    #content {
+        margin-left: 0 !important;
+        width: 100%;
+    }
+
+    #content-wrapper {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .initials_wrapper {
+        display: none !important;
+    }
+
+    .side_menu_title {
+        display: block !important;
+    }
+
+    #mobileSidebarButton {
+        display: flex;
+    }
+
+    #desktopSidebarButton {
+        display: none;
+    }
+}
+
+/* =====================================================
+   SCROLLBAR
+===================================================== */
+.navigation ul::-webkit-scrollbar {
+    width: 6px;
+}
+
+.navigation ul::-webkit-scrollbar-thumb {
+    background: rgba(0,0,0,.25);
+    border-radius: 10px;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+footer {
+    position: relative;
+    z-index: 30;
+    background: white;
+}
+
+/* =====================================================
+   CLOSE BUTTON (MOBILE)
+===================================================== */
+.side_menu_close_button {
+    padding: 0.5rem 0.75rem;
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     {{ $attributes->merge(['class' => 'h-4 w-4']) }}
+     fill="none"
+     viewBox="0 0 24 24"
+     stroke-width="1.5"
+     stroke="currentColor">
+    <path stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M4.5 19.5 19.5 4.5M19.5 4.5H8.25M19.5 4.5V15.75"/>
+</svg>

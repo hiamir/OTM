@@ -1,0 +1,44 @@
+/* Disable any residual scroll (backup) */
+html, body {
+    height: auto; /* Prevent issues */
+}
+
+/* Loader styles (your ripple pulse) */
+.loader {
+    --dark-blue: #05234b;
+
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--dark-blue);
+    box-shadow: 0 0 0 0 rgba(5, 35, 75, 0.6);
+    animation: ripple-pulse 1.8s infinite linear;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: rgb(245 158 11);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.loader::before,
+.loader::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 0 0 rgba(5, 35, 75, 0.5);
+    animation: inherit;
+}
+
+.loader::before { animation-delay: -0.6s; }
+.loader::after  { animation-delay: -1.2s; box-shadow: 0 0 0 0 rgba(5, 35, 75, 0.4); }
+
+@keyframes ripple-pulse {
+    100% { box-shadow: 0 0 0 60px rgba(5, 35, 75, 0); }
+}

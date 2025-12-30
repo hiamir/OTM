@@ -1,0 +1,34 @@
+#back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 60 !important;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+    transform: translateY(10px);
+}
+
+#back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#back-to-top:hover {
+    transform: translateY(-4px) scale(1.05);
+}
+
+/* Default style: blue background, white icon */
+#back-to-top {
+    @apply bg-blue-700 text-white rounded-full p-3 shadow-lg;
+}
+
+/* Optional: Inverted style when inside/over footer */
+#back-to-top.in-footer {
+    @apply bg-white text-blue-800 shadow-2xl ring-2 ring-blue-200;
+}
+
+#back-to-top.in-footer:hover {
+    @apply bg-gray-100 text-blue-900;
+}
